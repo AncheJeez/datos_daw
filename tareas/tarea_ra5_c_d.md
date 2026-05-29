@@ -36,3 +36,33 @@ Sobre estos datos estructurados, los algoritmos de **Machine Learning y Deep Lea
 - **Análisis:** El sistema calcula que el usuario legítimo vive en Sevilla, que su compra máxima histórica registrada era de $150 y que realizó una consulta de saldo en España hace tan solo 20 minutos.
 - **Modelo:** Se aplica un modelo de Deep Learning de detección de anomalías (Autoencoders) que compara los datos de la transacción actual con el comportamiento habitual del usuario y con patrones de fraude conocidos a nivel mundial. El modelo dictamina un 99.4% de probabilidad de fraude.
 - **Decisión:** La IA deniega la transacción en el datáfono de París instantáneamente, congela la tarjeta de crédito por seguridad y envía un mensaje SMS con un código de verificación al teléfono móvil real del cliente en Sevilla.
+
+## 7) Tabla
+| Concepto | Función |
+| :--- | :--- |
+| **Big Data** | Infraestructura encargada de almacenar y procesar el flujo masivo e ininterrumpido de transacciones globales. |
+| **Análisis** | Descubrimiento de patrones habituales de gasto y cálculo de métricas financieras históricas por cliente. |
+| **ML/DL** | Algoritmo predictivo que calcula la probabilidad exacta de que una transacción entrante sea un ataque o un robo. |
+| **IA** | Orquestador lógico que toma la acción final de autorizar el pago o bloquear la tarjeta en base a la predicción recibida. |
+
+## 8) Diagrama
+```mermaid
+graph TD
+    A[Usuario usa Tarjeta] --> B[Transacción Web / Datáfono]
+    B --> C[Big Data: Ingesta masiva en Spark]
+    C --> D[Análisis: Extracción de variables de contexto]
+    D --> E[ML/DL: Inferencia del modelo de anomalías]
+    E --> F[IA: Evaluación de reglas de negocio y score]
+    F -->|Fraude Detectado| G[Decisión: Bloqueo de Tarjeta + Alerta SMS]
+    F -->|Operación Segura| H[Decisión: Autorización del Pago]
+9) Problemas y soluciones
+Problema 1 (Falsos Positivos por Cambio de Comportamiento): Durante periodos festivos o vacaciones (como el Black Friday o viajes internacionales), los patrones de consumo de los usuarios legítimos cambian drásticamente (compras caras, ubicaciones inusuales). Si el modelo es demasiado rígido, bloqueará miles de cuentas legítimas legítimas provocando caos en atención al cliente.
+
+Solución 1 (Modelos adaptativos basados en aprendizaje en línea): Implementar perfiles de usuario dinámicos que recalculen las desviaciones estándar en periodos de alta volatilidad comercial, combinando la inferencia del modelo con geolocalización en segundo plano consentida a través de la App bancaria (DAW/DAM).
+
+Problema 2 (Desequilibrio extremo de clases / Data Bias): En el sector bancario, el fraude representa menos del 0.1% del total de las transacciones. Al entrenar los modelos de Machine Learning, el algoritmo sufre un sesgo severo hacia la clase mayoritaria (transacciones normales) y tiende a ignorar el fraude porque apenas tiene ejemplos para aprender.
+
+Solución 2 (Técnicas de remuestreo sintético y funciones de pérdida ponderadas): Aplicar algoritmos de sobremuestreo como SMOTE (Synthetic Minority Over-sampling Technique) durante el pipeline de preparación de datos para generar ejemplos artificiales pero matemáticamente coherentes de transacciones fraudulentas, equilibrando el dataset antes de entrenar la red neuronal.
+
+10) Fuente
+Enlace: Documentación técnica oficial y guías de arquitectura de IBM sobre soluciones de analítica avanzada e Inteligencia Artificial aplicadas a la mitigación y detección de fraude financiero (IBM Counter Fraud Management): https://www.ibm.com/es-es/solutions/fraud-prevention
